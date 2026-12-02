@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texas Weed Law — Texas cannabis news and law</title>
+<meta name="description" content="Texas cannabis news and law, checked every day. Free and in plain English: marijuana, hemp THC, medical cannabis and what's changing in 2027.">
+<meta name="theme-color" content="#0b0d0b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="TX Weed Law">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* Layout idea: a road-sign status board — summary first, then the change feed, then the full guide. */
+:root {
+  /* One committed look: black ground, green as the main color, yellow for "watch this". */
+  --bg: #0b0d0b;
+  --surface: #141814;
+  --ink: #f1f4ec;
+  --muted: #a3ad9f;
+  --line: #273027;
+  --accent: #2ebd6b;
+  --yes: #2ebd6b;
+  --no: #ff6b5e;
+  --warn: #f7c948;
+  --yes-bg: #143322;
+  --no-bg: #3a1714;
+  --warn-bg: #2e2708;
+  --accent-bg: #143322;
+  --font-display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+header.top { background: var(--surface); border-bottom: 4px solid var(--accent); padding: 20px 0 16px; }
+.eyebrow { font: 700 12px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--warn); }
+h1 { font: 800 34px/1.05 var(--font-display); margin: 6px 0 4px; text-wrap: balance; }
+.sub { margin: 0 0 14px; color: var(--muted); }
+.status { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; font-size: 13px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yes); }
+.dot.stale { background: var(--warn); }
+.countdown { margin: 16px 0 0; border-left: 6px solid var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 12px 14px; display: flex; align-items: baseline; gap: 12px; }
+.countdown .num { font: 800 34px/1 var(--font-display); color: var(--warn); font-variant-numeric: tabular-nums; }
+.countdown .txt strong { display: block; }
+.countdown .txt span { color: var(--muted); font-size: 14px; }
+nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 4px; }
+.notlaw { border-left: 6px solid var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
+.notlaw strong { color: var(--warn); }
+.wk { font: 800 16px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); margin: 18px 0 2px; }
+.wk-intro { color: var(--muted); margin: 0 0 4px; font-size: 15px; }
+.feed li.w { grid-template-columns: 1fr; }
+nav.tabs a { white-space: nowrap; }
+details.past > summary { cursor: pointer; color: var(--muted); font: 700 14px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .04em; padding: 12px 0; }
+nav.tabs a { flex: 1; text-align: center; padding: 12px 2px; text-decoration: none; color: var(--muted); font: 700 14px/1 var(--font-display); letter-spacing: .02em; text-transform: uppercase; border-bottom: 3px solid transparent; }
+nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav.tabs a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main { padding: 20px 0 32px; }
+.view[hidden] { display: none; }
+h2.vh { font: 800 22px/1.15 var(--font-display); margin: 0 0 4px; text-transform: uppercase; letter-spacing: .02em; }
+.lead { color: var(--muted); margin: 0 0 16px; }
+.rows { display: grid; gap: 10px; }
+.row { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: start; }
+.row .item { font-weight: 650; }
+.row .note { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; }
+.pill { font: 700 13px/1 var(--font-display); letter-spacing: .05em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+.pill.yes { color: var(--yes); background: var(--yes-bg); }
+.pill.no { color: var(--no); background: var(--no-bg); }
+.pill.unsettled, .pill.limited { color: var(--warn); background: var(--warn-bg); }
+.feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.feed li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+.feed li:first-child { border-top: 0; }
+.feed time { font: 700 14px/1.3 var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; text-transform: uppercase; }
+.feed h3 { margin: 0 0 2px; font-size: 16.5px; }
+.feed p { margin: 0; color: var(--muted); font-size: 15px; }
+.kind { display: inline-block; margin-bottom: 4px; font: 700 11px/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; }
+.kind.law { color: var(--accent); background: var(--accent-bg); }
+.kind.news { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
+.search { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); margin-bottom: 12px; }
+details.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; }
+details.sec > summary { cursor: pointer; list-style: none; padding: 14px; font: 800 18px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .02em; display: flex; justify-content: space-between; gap: 12px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; color: var(--accent); }
+details.sec[open] > summary::after { content: "\2212"; }
+.body { padding: 0 14px 14px; max-width: 65ch; }
+.body h3 { font: 800 16px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; margin: 18px 0 6px; color: var(--accent); }
+.body p { margin: 0 0 10px; }
+.body ul, .body ol { margin: 0 0 10px; padding-left: 22px; }
+.body li { margin-bottom: 4px; }
+.tbl { overflow-x: auto; margin: 0 0 12px; }
+.tbl table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.tbl th, .tbl td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font: 700 13px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+mark { background: var(--warn); color: #0b0d0b; }
+.empty { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 18px 0 32px; color: var(--muted); font-size: 14px; }
+footer p { margin: 0 0 8px; }
+.signup { display: inline-block; margin-top: 4px; background: var(--warn); color: #0b0d0b; text-decoration: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; }
+.err { background: var(--no-bg); color: var(--no); padding: 12px; border-radius: 8px; }
+/* Splash */
+#splash { position: fixed; inset: 0; z-index: 50; background: radial-gradient(120% 80% at 50% 0%, #17301f 0%, var(--bg) 60%); display: flex; align-items: center; justify-content: center; padding: 28px 22px; text-align: center; transition: opacity .35s ease; }
+#splash.out { opacity: 0; pointer-events: none; }
+#splash[hidden] { display: none; }
+.sp-inner { max-width: 420px; width: 100%; }
+.sp-brand { font: 800 15px/1 var(--font-display); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
+.sp-q { font: 800 52px/.95 var(--font-display); text-transform: uppercase; margin: 14px 0 18px; color: var(--warn); text-wrap: balance; letter-spacing: -.01em; }
+.sp-cd { display: inline-flex; align-items: baseline; gap: 10px; border: 2px solid var(--warn); border-radius: 12px; padding: 10px 16px; margin-bottom: 16px; }
+.sp-cd b { font: 800 44px/1 var(--font-display); color: var(--warn); font-variant-numeric: tabular-nums; }
+.sp-cd span { text-align: left; font: 700 14px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
+.sp-tag { color: var(--muted); margin: 0 0 26px; font-size: 15px; }
+.sp-btn { display: block; width: 100%; padding: 16px; border-radius: 12px; font: 800 18px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; margin-bottom: 12px; border: 0; cursor: pointer; }
+.sp-btn.a { background: var(--accent); color: #06140b; }
+.sp-btn.b { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.sp-skip { color: var(--muted); font-size: 13px; background: none; border: 0; text-decoration: underline; cursor: pointer; margin-top: 6px; }
+/* Slimmer header */
+.mini { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: var(--muted); font-size: 13px; }
+.mini .ok { color: var(--yes); font-weight: 700; }
+/* Tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+details.tile { border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+details.tile[open] { grid-column: 1 / -1; }
+details.tile > summary { list-style: none; cursor: pointer; padding: 14px 12px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 108px; }
+details.tile > summary::-webkit-details-marker { display: none; }
+details.tile .t-label { font: 800 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: .03em; }
+details.tile .t-item { font-weight: 650; font-size: 14.5px; line-height: 1.3; }
+details.tile .t-note { padding: 0 12px 14px; color: var(--muted); font-size: 14.5px; }
+details.tile.yes { border-top: 5px solid var(--yes); } details.tile.yes .t-label { color: var(--yes); }
+details.tile.no { border-top: 5px solid var(--no); } details.tile.no .t-label { color: var(--no); }
+details.tile.unsettled, details.tile.limited { border-top: 5px solid var(--warn); }
+details.tile.unsettled .t-label, details.tile.limited .t-label { color: var(--warn); }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin: -6px 0 14px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+/* Shop page */
+.shop-hero { background: var(--warn-bg); border-left: 6px solid var(--warn); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.shop-hero h3 { font: 800 24px/1.05 var(--font-display); text-transform: uppercase; margin: 0 0 6px; color: var(--warn); }
+.shop-hero p { margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.card h3 { font: 800 18px/1.15 var(--font-display); text-transform: uppercase; letter-spacing: .02em; margin: 0 0 6px; }
+.card p, .card ul { margin: 0 0 10px; }
+.card ul { padding-left: 20px; }
+.price { font: 800 30px/1 var(--font-display); color: var(--accent); }
+.price small { font-size: 15px; color: var(--muted); font-weight: 600; }
+.btn { display: inline-block; background: var(--accent); color: #06140b; text-decoration: none; font: 800 16px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; padding: 13px 16px; border-radius: 10px; margin: 4px 8px 4px 0; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+/* Sticky staff bar */
+#staffbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--warn); color: #0b0d0b; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); font: 800 16px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
+body { padding-bottom: 64px; }
+@media (max-width: 420px) { .sp-q { font-size: 44px; } }
+@media (max-width: 420px) { h1 { font-size: 29px; } .feed li { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div id="splash" hidden role="dialog" aria-label="Welcome">
+  <div class="sp-inner">
+    <div class="sp-brand">Texas Weed Law</div>
+    <div class="sp-q">Is it legal in Texas?</div>
+    <div class="sp-cd" id="sp-cd" hidden><b id="sp-num"></b><span id="sp-lbl"></span></div>
+    <p class="sp-tag"><strong style="color:var(--ink)">Texas cannabis news and law.</strong><br>Checked every day. Every change sourced. Free.</p>
+    <a class="sp-btn a" href="#today" data-go="today">What's legal today</a>
+    <a class="sp-btn b" href="#shop" data-go="shop">I own a shop</a>
+    <button class="sp-skip" type="button" data-go="">Skip</button>
+  </div>
+</div>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow" id="title">Is It Legal in Texas?</div>
+    <h1>Texas Weed Law</h1>
+    <p class="sub" id="byline">Loading the latest edition&hellip;</p>
+    <div class="status" id="status"></div>
+    <div id="countdown"></div>
+    <div id="newsince"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <a href="#today" data-view="today">Today</a>
+    <a href="#changes" data-view="changes">Updates</a>
+    <a href="#watch" data-view="watch">Watch</a>
+    <a href="#guide" data-view="guide">Guide</a>
+    <a href="#shop" data-view="shop">Shops</a>
+  </div>
+</nav>
+<main class="wrap">
+  <section class="view" id="view-today" aria-labelledby="h-today">
+    <h2 class="vh" id="h-today">Where things stand today</h2>
+    <p class="lead">The 5-second answer. Tap any tile for the details.</p>
+    <div class="legend"><span><i style="background:var(--yes)"></i>Yes</span><span><i style="background:var(--no)"></i>No</span><span><i style="background:var(--warn)"></i>Careful</span></div>
+    <div class="tiles" id="quick"></div>
+  </section>
+  <section class="view" id="view-changes" aria-labelledby="h-changes" hidden>
+    <h2 class="vh" id="h-changes">What changed</h2>
+    <p class="lead">Every change to Texas cannabis law we track, newest first. &ldquo;Law change&rdquo; means the rules actually moved. &ldquo;News&rdquo; means something that could lead to a change.</p>
+    <ul class="feed" id="feed"></ul>
+  </section>
+  <section class="view" id="view-watch" aria-labelledby="h-watch" hidden>
+    <h2 class="vh" id="h-watch">Watch list</h2>
+    <p class="notlaw"><strong>Not the law yet.</strong> These are bills, court fights and moves by officials that could change the law later. Until something passes, follow the Today tab.</p>
+    <p class="lead">A new roundup every Monday.</p>
+    <div id="watch"></div>
+  </section>
+  <section class="view" id="view-shop" aria-labelledby="h-shop" hidden>
+    <h2 class="vh" id="h-shop">For shop owners</h2>
+    <p class="lead">Running a hemp shop, smoke shop or dispensary in Texas? Here's what matters to you.</p>
+    <div class="shop-hero"><h3 id="shop-cd">The rules are changing</h3><p>Most hemp THC products become federally illegal on Dec 11, 2026. Your staff needs to know what they can still sell, and how to say no.</p></div>
+    <div class="card">
+      <h3>Train your staff</h3>
+      <p>7 short lessons, built on Texas rules: checking IDs (21+), reading lab reports, what they can and can't say, and what's changing. Quizzes, a final exam and a certificate of completion.</p>
+      <p class="price">$149 <small>Team Pack, up to 10 staff</small></p>
+      <p><small style="color:var(--muted)">Or $29 for one person. Lesson 1 is free.</small></p>
+      <a class="btn" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Try Lesson 1 free</a>
+      <a class="btn ghost" href="sms:+18326560923?&body=Hi%2C%20I%27m%20interested%20in%20the%20Texas%20Weed%20Law%20Team%20Pack.">Text us for the Team Pack</a>
+    </div>
+    <div class="card">
+      <h3>Stay current, every day</h3>
+      <p>This app is checked every morning. When the law moves, the Today tiles and the Updates feed change the same day, with a source on every change. Keep it on your counter phone.</p>
+      <a class="btn ghost" href="#changes">See recent updates</a>
+    </div>
+    <div class="card">
+      <h3>Digital menu boards</h3>
+      <p>When the rules change overnight, your menu has to change too. You change products and prices from your phone in seconds.</p>
+      <ul><li><strong>Full package:</strong> screens, install and menu software. We build it. You sell it.</li><li><strong>Already have TVs?</strong> We put a live, good-looking menu on the screens you already own. No new hardware.</li></ul>
+      <a class="btn ghost" href="tel:+18326560923">Call 832-656-0923</a>
+    </div>
+    <p class="lead" style="font-size:13px">Private training and general information. Not legal advice, and not a state certification.</p>
+  </section>
+  <section class="view" id="view-guide" aria-labelledby="h-guide" hidden>
+    <h2 class="vh" id="h-guide">Full guide</h2>
+    <label for="q" class="lead" style="display:block">Search the guide</label>
+    <input id="q" class="search" type="search" placeholder="Try: delta-8, ounces, chronic pain" autocomplete="off">
+    <div id="sections"></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p id="signup"></p>
+    <p><strong>Work behind the counter?</strong> <a href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Texas Budtender Training</a>: ID checks, lab reports and current Texas rules. First lesson free.</p>
+    <p><strong>Put it on your phone:</strong> on iPhone, tap Share, then &ldquo;Add to Home Screen.&rdquo; On Android, tap the menu, then &ldquo;Install app.&rdquo;</p>
+    <p>This app is general information, not legal advice. The author is not a lawyer. For help with your situation, talk to a licensed Texas attorney.</p>
+  </div>
+</footer>
+<a id="staffbar" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Train your staff · Lesson 1 free &rarr;</a>
+<script>
+(function () {
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(iso) { var p = iso.split("-"); return MONTHS[Number(p[1]) - 1] + " " + Number(p[2]) + ", " + p[0]; }
+  function dayNum(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]) / 864e5; }
+  function todayNum() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function inline(s) {
+    s = esc(s);
+    s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    return s;
+  }
+  function md(src) {
+    var lines = src.split("\n"), out = [], i = 0;
+    while (i < lines.length) {
+      var l = lines[i];
+      if (!l.trim()) { i++; continue; }
+      if (/^### /.test(l)) { out.push("<h3>" + inline(l.slice(4)) + "</h3>"); i++; continue; }
+      if (/^\|/.test(l)) {
+        var rows = [];
+        while (i < lines.length && /^\|/.test(lines[i])) { rows.push(lines[i]); i++; }
+        var cells = function (r) { return r.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); }); };
+        var head = cells(rows[0]), body = rows.slice(2);
+        var h = "<div class=\"tbl\"><table><thead><tr>" + head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        body.forEach(function (r) { h += "<tr>" + cells(r).map(function (c) { return "<td>" + inline(c) + "</td>"; }).join("") + "</tr>"; });
+        out.push(h + "</tbody></table></div>"); continue;
+      }
+      if (/^- /.test(l)) {
+        var items = [];
+        while (i < lines.length && /^- /.test(lines[i])) { items.push("<li>" + inline(lines[i].slice(2).replace(/^\[ \] /, "")) + "</li>"); i++; }
+        out.push("<ul>" + items.join("") + "</ul>"); continue;
+      }
+      if (/^\d+\. /.test(l)) {
+        var ol = [];
+        while (i < lines.length && /^\d+\. /.test(lines[i])) { ol.push("<li>" + inline(lines[i].replace(/^\d+\. /, "")) + "</li>"); i++; }
+        out.push("<ol>" + ol.join("") + "</ol>"); continue;
+      }
+      var para = [];
+      while (i < lines.length && lines[i].trim() && !/^(### |\||- |\d+\. )/.test(lines[i])) { para.push(inline(lines[i])); i++; }
+      out.push("<p>" + para.join("<br>") + "</p>");
+    }
+    return out.join("");
+  }
+
+  var data = null;
+
+  function render() {
+    var m = data.meta;
+    document.getElementById("title").textContent = m.title;
+    document.getElementById("byline").textContent = "Texas cannabis news and law, checked every day.";
+    var age = todayNum() - dayNum(m.lastChecked);
+    var checked = age <= 0 ? "today" : age === 1 ? "yesterday" : age + " days ago";
+    document.getElementById("status").innerHTML = '<div class="mini"><span class="' + (age > 2 ? "" : "ok") + '">&#10003; Checked ' + esc(checked) + '</span><span>Edition ' + esc(m.edition) + '</span><span>Last law change ' + esc(fmt(m.lastLawChange)) + "</span></div>";
+    if (m.keyDate) {
+      var left = dayNum(m.keyDate.date) - todayNum();
+      var cd = document.getElementById("countdown");
+      if (left > 0) {
+        cd.innerHTML = '<div class="countdown" role="note"><span class="num">' + left + '</span><div class="txt"><strong>day' + (left === 1 ? "" : "s") + " until: " + esc(m.keyDate.label) + "</strong><span>" + esc(fmt(m.keyDate.date)) + ". See Full guide › Hemp.</span></div></div>";
+      } else {
+        cd.innerHTML = '<div class="countdown" role="note"><div class="txt"><strong>In effect: ' + esc(m.keyDate.label) + "</strong><span>Since " + esc(fmt(m.keyDate.date)) + ".</span></div></div>";
+      }
+    }
+    document.getElementById("quick").innerHTML = data.quick.map(function (r) {
+      return '<details class="tile ' + esc(r.status) + '"><summary><span class="t-label">' + esc(r.label) + '</span><span class="t-item">' + esc(r.item) + '</span></summary><div class="t-note">' + esc(r.note) + "</div></details>";
+    }).join("");
+    if (m.keyDate) {
+      var dl = dayNum(m.keyDate.date) - todayNum();
+      if (dl > 0) {
+        document.getElementById("sp-num").textContent = dl;
+        document.getElementById("sp-lbl").innerHTML = "day" + (dl === 1 ? "" : "s") + " until<br>" + esc(m.keyDate.label);
+        document.getElementById("sp-cd").hidden = false;
+        document.getElementById("shop-cd").textContent = dl + " day" + (dl === 1 ? "" : "s") + " until " + m.keyDate.label.toLowerCase();
+      }
+    }
+    document.getElementById("feed").innerHTML = data.changes.map(function (c) {
+      return '<li><time datetime="' + esc(c.date) + '">' + esc(fmt(c.date)) + '</time><div><span class="kind ' + esc(c.kind) + '">' + (c.kind === "law" ? "Law change" : "News") + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.body) + (c.source ? ' <a href="' + esc(c.source) + '" target="_blank" rel="noopener">Source</a>' : "") + "</p></div></li>";
+    }).join("");
+    renderSections("");
+    renderWatch();
+    document.getElementById("signup").innerHTML = "<strong>Free for everyone, checked every day.</strong> Share it with your staff and friends. When the law changes, this app changes with it. Anything new since your last visit shows up at the top when you open it.";
+    // In-app alert: show updates added since this phone's last visit.
+    var seen = null, newest = data.changes.length ? data.changes[0].date : null;
+    try { seen = localStorage.getItem("twl-seen"); } catch (e) {}
+    var fresh = seen ? data.changes.filter(function (c) { return c.date > seen; }) : [];
+    var ns = document.getElementById("newsince");
+    if (fresh.length) {
+      ns.innerHTML = '<a class="countdown" href="#changes" data-view="changes" style="text-decoration:none;color:inherit;margin-top:10px" role="note"><span class="num">' + fresh.length + '</span><div class="txt"><strong>New since your last visit</strong><span>' + esc(fresh[0].title) + (fresh.length > 1 ? " and " + (fresh.length - 1) + " more" : "") + ". Tap to see Updates.</span></div></a>";
+    }
+    try { if (newest) localStorage.setItem("twl-seen", newest); } catch (e) {}
+  }
+
+  function renderSections(q) {
+    var box = document.getElementById("sections");
+    var needle = q.trim().toLowerCase();
+    var list = data.sections.filter(function (s) { return !needle || (s.title + " " + s.md).toLowerCase().indexOf(needle) !== -1; });
+    if (!list.length) { box.innerHTML = '<p class="empty">Nothing in the guide matches &ldquo;' + esc(q) + '&rdquo;. Try a shorter word.</p>'; return; }
+    box.innerHTML = list.map(function (s, n) {
+      var html = md(s.md);
+      if (needle) {
+        var re = new RegExp("(" + needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![^<]*>)", "gi");
+        html = html.replace(re, "<mark>$1</mark>");
+      }
+      return '<details class="sec" id="sec-' + esc(s.id) + '"' + (needle || n === 0 ? " open" : "") + "><summary>" + esc(s.title) + '</summary><div class="body">' + html + "</div></details>";
+    }).join("");
+  }
+
+  function weekHTML(w) {
+    return (w.intro ? '<p class="wk-intro">' + esc(w.intro) + "</p>" : "") + '<ul class="feed">' + (w.items || []).map(function (it) {
+      return '<li class="w"><div><span class="kind news">' + esc(it.tag || "Watch") + '</span><h3>' + esc(it.title) + "</h3><p>" + esc(it.body) + (it.source ? ' <a href="' + esc(it.source) + '" target="_blank" rel="noopener">Source</a>' : "") + "</p></div></li>";
+    }).join("") + "</ul>";
+  }
+  function renderWatch() {
+    var box = document.getElementById("watch");
+    var weeks = data.watch || [];
+    if (!weeks.length) { box.innerHTML = '<p class="empty">The first roundup is on its way.</p>'; return; }
+    var html = '<div class="wk">Week of ' + esc(fmt(weeks[0].week)) + "</div>" + weekHTML(weeks[0]);
+    weeks.slice(1).forEach(function (w) {
+      html += '<details class="past"><summary>Week of ' + esc(fmt(w.week)) + "</summary>" + weekHTML(w) + "</details>";
+    });
+    box.innerHTML = html;
+  }
+
+  var VIEWS = ["today", "changes", "watch", "guide", "shop"];
+  function show() {
+    var v = (location.hash || "").slice(1);
+    if (VIEWS.indexOf(v) === -1) v = "today";
+    VIEWS.forEach(function (name) { document.getElementById("view-" + name).hidden = name !== v; });
+    document.querySelectorAll("nav.tabs a").forEach(function (a) {
+      if (a.getAttribute("data-view") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  }
+  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  show();
+
+  // Splash: once per visit, skipped when a link points to a tab.
+  var sp = document.getElementById("splash"), seenSplash = false;
+  try { seenSplash = sessionStorage.getItem("twl-splash") === "1"; } catch (e) {}
+  if (!seenSplash && !location.hash) {
+    sp.hidden = false;
+    sp.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-go]"); if (!t) return;
+      e.preventDefault();
+      var go = t.getAttribute("data-go");
+      if (go) location.hash = go;
+      sp.classList.add("out");
+      setTimeout(function () { sp.hidden = true; }, 360);
+      try { sessionStorage.setItem("twl-splash", "1"); } catch (e2) {}
+    });
+  }
+
+  document.getElementById("q").addEventListener("input", function (e) { if (data) renderSections(e.target.value); });
+
+  fetch("content.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) { data = j; render(); })
+    .catch(function () {
+      document.getElementById("quick").innerHTML = '<p class="err">Couldn’t load the latest edition. Check your connection and refresh the page.</p>';
+    });
+
+  try {
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
+
+</body></html>
