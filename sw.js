@@ -1,6 +1,6 @@
 // Small offline cache. The guide text (content.json) is always fetched fresh first,
 // so readers see the newest edition; the saved copy is only used when offline.
-const CACHE = "legal-tx-v2";
+const CACHE = "legal-tx-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
