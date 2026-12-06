@@ -2,7 +2,7 @@
   "name": "Texas Weed Law",
   "short_name": "TX Weed Law",
   "description": "Texas cannabis news and law, checked every day.",
-  "start_url": "./#today",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b0d0b",

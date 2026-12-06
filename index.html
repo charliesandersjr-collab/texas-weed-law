@@ -51,6 +51,11 @@ h1 { font: 800 34px/1.05 var(--font-display); margin: 6px 0 4px; text-wrap: bala
 .countdown .txt span { color: var(--muted); font-size: 14px; }
 nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 nav.tabs .wrap { display: flex; gap: 4px; }
+.appbar { flex: 1; display: flex; align-items: center; gap: 6px; padding: 6px 0 0; }
+.appbar button { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; min-width: 44px; height: 36px; font: 700 15px/1 var(--font-display); cursor: pointer; }
+.appbar button:disabled { opacity: .35; cursor: default; }
+.appbar .where { flex: 1; text-align: center; color: var(--muted); font: 700 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
+
 .notlaw { border-left: 6px solid var(--warn); background: var(--warn-bg); border-radius: 8px; padding: 10px 14px; margin: 0 0 16px; font-size: 15px; }
 .notlaw strong { color: var(--warn); }
 .wk { font: 800 16px/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .03em; color: var(--accent); margin: 18px 0 2px; }
@@ -179,6 +184,12 @@ body { padding-bottom: 64px; }
   </div>
 </header>
 <nav class="tabs" aria-label="Sections">
+  <div class="wrap appbar-wrap"><div class="appbar" role="toolbar" aria-label="App controls">
+    <button type="button" id="nb-back" aria-label="Back" disabled>&#9664;</button>
+    <button type="button" id="nb-fwd" aria-label="Forward" disabled>&#9654;</button>
+    <span class="where" id="nb-where">Today</span>
+    <button type="button" id="nb-home" aria-label="Home">&#8962; Home</button>
+  </div></div>
   <div class="wrap">
     <a href="#today" data-view="today">Today</a>
     <a href="#changes" data-view="changes">Updates</a>
@@ -372,6 +383,7 @@ body { padding-bottom: 64px; }
   }
 
   var VIEWS = ["today", "changes", "watch", "guide", "shop"];
+  var NAMES = { today: "Today", changes: "Updates", watch: "Watch", guide: "Guide", shop: "Shops" };
   function show() {
     var v = (location.hash || "").slice(1);
     if (VIEWS.indexOf(v) === -1) v = "today";
@@ -379,25 +391,51 @@ body { padding-bottom: 64px; }
     document.querySelectorAll("nav.tabs a").forEach(function (a) {
       if (a.getAttribute("data-view") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    document.getElementById("nb-where").textContent = NAMES[v];
   }
-  window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+  // Back / Forward / Home: tracks this app's own history so the buttons know when they can be used.
+  var nbBack = document.getElementById("nb-back"), nbFwd = document.getElementById("nb-fwd");
+  var nav = { cur: 0, max: 0 };
+  try { nav = JSON.parse(sessionStorage.getItem("twl-nav")) || nav; } catch (e) {}
+  function saveNav() {
+    try { sessionStorage.setItem("twl-nav", JSON.stringify(nav)); } catch (e) {}
+    nbBack.disabled = nav.cur <= 0; nbFwd.disabled = nav.cur >= nav.max;
+  }
+  if (!history.state || typeof history.state.i !== "number") { nav = { cur: 0, max: 0 }; history.replaceState({ i: 0 }, ""); }
+  else nav.cur = history.state.i;
+  saveNav();
+  window.addEventListener("hashchange", function () {
+    var st = history.state;
+    if (st && typeof st.i === "number") nav.cur = st.i;            // moved with Back/Forward
+    else { nav.cur += 1; nav.max = nav.cur; history.replaceState({ i: nav.cur }, ""); } // new page
+    saveNav(); show(); window.scrollTo(0, 0);
+  });
+  nbBack.addEventListener("click", function () { if (nav.cur > 0) history.back(); });
+  nbFwd.addEventListener("click", function () { if (nav.cur < nav.max) history.forward(); });
+  document.getElementById("nb-home").addEventListener("click", function () { openSplash(); });
   show();
 
-  // Splash: once per visit, skipped when a link points to a tab.
-  var sp = document.getElementById("splash"), seenSplash = false;
-  try { seenSplash = sessionStorage.getItem("twl-splash") === "1"; } catch (e) {}
-  if (!seenSplash && !location.hash) {
-    sp.hidden = false;
-    sp.addEventListener("click", function (e) {
-      var t = e.target.closest("[data-go]"); if (!t) return;
-      e.preventDefault();
-      var go = t.getAttribute("data-go");
-      if (go) location.hash = go;
-      sp.classList.add("out");
-      setTimeout(function () { sp.hidden = true; }, 360);
-      try { sessionStorage.setItem("twl-splash", "1"); } catch (e2) {}
-    });
+  // Splash: shows every time the app opens (new visit), and any time Home is tapped.
+  // Skipped only when someone follows a shared link straight to a section other than Today.
+  var sp = document.getElementById("splash");
+  function openSplash() { sp.classList.remove("out"); sp.hidden = false; window.scrollTo(0, 0); }
+  function closeSplash() {
+    sp.classList.add("out");
+    setTimeout(function () { sp.hidden = true; }, 360);
+    try { sessionStorage.setItem("twl-splash", "1"); } catch (e2) {}
   }
+  sp.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-go]"); if (!t) return;
+    e.preventDefault();
+    var go = t.getAttribute("data-go");
+    if (go && location.hash !== "#" + go) location.hash = go;
+    closeSplash();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sp.hidden) closeSplash(); });
+  var seenSplash = false;
+  try { seenSplash = sessionStorage.getItem("twl-splash") === "1"; } catch (e) {}
+  var h = (location.hash || "").slice(1);
+  if (!seenSplash && (h === "" || h === "today")) openSplash();
 
   document.getElementById("q").addEventListener("input", function (e) { if (data) renderSections(e.target.value); });
 
