@@ -225,7 +225,7 @@ body { padding-bottom: 64px; }
       <p>7 short lessons, built on Texas rules: checking IDs (21+), reading lab reports, what they can and can't say, and what's changing. Quizzes, a final exam and a certificate of completion.</p>
       <p class="price">$149 <small>Team Pack, up to 10 staff</small></p>
       <p><small style="color:var(--muted)">Or $29 for one person. Lesson 1 is free.</small></p>
-      <a class="btn ghost" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Try Lesson 1 free</a>
+      <a class="btn ghost" data-goatcounter-click="course-click-shops-tab" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Try Lesson 1 free</a>
       <a class="btn" href="https://square.link/u/WZ6Tx7tv" target="_blank" rel="noopener">Buy the Team Pack · $149</a>
       <a class="btn ghost" href="https://square.link/u/YcJC3tSU" target="_blank" rel="noopener">Just me · $29</a>
     </div>
@@ -252,12 +252,12 @@ body { padding-bottom: 64px; }
 <footer>
   <div class="wrap">
     <p id="signup"></p>
-    <p><strong>Work behind the counter?</strong> <a href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Texas Budtender Training</a>: ID checks, lab reports and current Texas rules. First lesson free.</p>
+    <p><strong>Work behind the counter?</strong> <a data-goatcounter-click="course-click-guide-text" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Texas Budtender Training</a>: ID checks, lab reports and current Texas rules. First lesson free.</p>
     <p><strong>Put it on your phone:</strong> on iPhone, tap Share, then &ldquo;Add to Home Screen.&rdquo; On Android, tap the menu, then &ldquo;Install app.&rdquo;</p>
     <p>This app is general information, not legal advice. The author is not a lawyer. For help with your situation, talk to a licensed Texas attorney.</p>
   </div>
 </footer>
-<a id="staffbar" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Train your staff · Lesson 1 free &rarr;</a>
+<a id="staffbar" data-goatcounter-click="course-click-yellow-bar" href="https://claude.ai/artifact/5sEoymnWFrFmr3sJAoMqvn" target="_blank" rel="noopener">Train your staff · Lesson 1 free &rarr;</a>
 <script>
 (function () {
   var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -453,7 +453,13 @@ body { padding-bottom: 64px; }
   } catch (e) {}
 })();
 </script>
+<!-- Visitor counter (GoatCounter: free, no cookies). Counts app opens, tab views and course-button taps. -->
+<script>
+  window.addEventListener("hashchange", function () {
+    if (window.goatcounter && window.goatcounter.count)
+      window.goatcounter.count({ path: "/tab/" + ((location.hash || "#today").slice(1) || "today"), title: "Tab view" });
+  });
+</script>
+<script data-goatcounter="https://texasweedlaw.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
-
-</body></html>
