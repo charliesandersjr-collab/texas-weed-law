@@ -3,8 +3,8 @@
   "title": "Is It Legal in Texas?",
   "subtitle": "The plain-English guide to Texas cannabis law",
   "author": "Chuck Savage",
-  "edition": 7,
-  "lastChecked": "2026-12-20",
+  "edition": 8,
+  "lastChecked": "2026-12-21",
   "lastLawChange": "2026-12-11",
   "keyDate": {
    "date": "2027-01-12",
@@ -69,6 +69,13 @@
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-18",
+   "kind": "news",
+   "title": "New bill would open medical cannabis to any condition",
+   "body": "Rep. Joe Moody filed HB 1542 for 2027. It would let doctors recommend medical cannabis for any condition and allow medical flower from licensed dispensaries. It has only been filed.",
+   "source": "https://www.marijuanamoment.net/texas-bill-would-expand-medical-marijuana-program-by-legalizing-smokable-flower-and-letting-patients-get-it-for-any-condition/"
+  },
   {
    "date": "2026-12-18",
    "kind": "news",
@@ -183,7 +190,7 @@
   {
    "id": "2027",
    "title": "What could change in 2027",
-   "md": "Legalization went from \"never\" to \"possible\" on Nov 3, 2026, but it's not a done deal. The Texas Senate is the gate.\n\n### Who's in charge now\n\n- **Governor-elect Gina Hinojosa (D)** wants Texas voters to decide on THC and marijuana.\n- **Lt. Governor-elect Vikki Goodwin (D)** will run the Senate. She has said she wants to legalize marijuana and use the tax money to help pay for health insurance. The lieutenant governor decides which bills the Senate even votes on.\n- **The Texas House flipped to Democrats** for the first time since 2002.\n- **The Texas Senate is still Republican, 19 to 12.**\n\n### Bills already filed\n\n**Senate Bill 237**, from Sen. Carol Alvarado, would make marijuana legal for adults 21+, allow up to 2.5 oz, let counties ban cannabis businesses, and raise money through license fees instead of a new tax.\n\n**House Bills 362 and 369**, from Rep. John Bucy (D-Austin) and Rep. Joe Moody (D-El Paso), are nearly the same. They would:\n\n- Make marijuana legal for adults 21 and older\n- Allow up to 2 oz, including up to 15 grams of concentrate\n- Allow up to 12 plants grown at home\n- Stop cities and counties from banning cannabis businesses\n- Add a 20% tax on store sales, with the money going to schools, veterans and drug treatment\n\nOther bills filed so far:\n\n- **HB 667** would lower the penalties for having marijuana concentrate\n- **HB 507** would stop state and local agencies from drug testing most workers for cannabis\n- **HB 330** would add menstrual cramps to the medical program\n\nFiling a bill is only the first step. Most bills never pass, and every one of these needs the Republican-led Senate.\n\n### Two paths to legal weed\n\n1. **A regular law.** Majority of the House and Senate plus the governor's signature. It would need some Republican votes in the Senate.\n2. **A constitutional amendment.** Two-thirds of both chambers (21 of 31 senators) put it on the ballot, then voters decide, usually in November.\n\nA 2025 University of Texas poll found 51% of Texas voters supported recreational use.\n\n### Realistic timeline\n\n1. **Jan 12, 2027:** The 90th Legislature starts.\n2. **Spring 2027:** Hearings and votes. Watch the Senate.\n3. **About May 31, 2027:** Regular session ends.\n4. **Sept 1, 2027:** The usual date new Texas laws take effect.\n5. **Nov 2027:** Earliest possible voter election, if they go the amendment route.\n6. **2028 or later:** Earliest likely date for legal stores.\n\n**Lesson from Colorado:** voters approved legal marijuana in November 2012, but the first legal stores didn't open until January 1, 2014."
+   "md": "Legalization went from \"never\" to \"possible\" on Nov 3, 2026, but it's not a done deal. The Texas Senate is the gate.\n\n### Who's in charge now\n\n- **Governor-elect Gina Hinojosa (D)** wants Texas voters to decide on THC and marijuana.\n- **Lt. Governor-elect Vikki Goodwin (D)** will run the Senate. She has said she wants to legalize marijuana and use the tax money to help pay for health insurance. The lieutenant governor decides which bills the Senate even votes on.\n- **The Texas House flipped to Democrats** for the first time since 2002.\n- **The Texas Senate is still Republican, 19 to 12.**\n\n### Bills already filed\n\n**Senate Bill 237**, from Sen. Carol Alvarado, would make marijuana legal for adults 21+, allow up to 2.5 oz, let counties ban cannabis businesses, and raise money through license fees instead of a new tax.\n\n**House Bills 362 and 369**, from Rep. John Bucy (D-Austin) and Rep. Joe Moody (D-El Paso), are nearly the same. They would:\n\n- Make marijuana legal for adults 21 and older\n- Allow up to 2 oz, including up to 15 grams of concentrate\n- Allow up to 12 plants grown at home\n- Stop cities and counties from banning cannabis businesses\n- Add a 20% tax on store sales, with the money going to schools, veterans and drug treatment\n\nOther bills filed so far:\n\n- **HB 667** would lower the penalties for having marijuana concentrate\n- **HB 507** would stop state and local agencies from drug testing most workers for cannabis\n- **HB 330** would add menstrual cramps to the medical program\n- **HB 1542** (filed Dec 18, 2026) would let doctors recommend medical cannabis for any condition, allow smokable medical flower sold by licensed dispensaries, drop the 10 mg dose cap, and move the program from DPS to TABC in 2028. It would not bring back hemp THCA flower\n\nFiling a bill is only the first step. Most bills never pass, and every one of these needs the Republican-led Senate.\n\n### Two paths to legal weed\n\n1. **A regular law.** Majority of the House and Senate plus the governor's signature. It would need some Republican votes in the Senate.\n2. **A constitutional amendment.** Two-thirds of both chambers (21 of 31 senators) put it on the ballot, then voters decide, usually in November.\n\nA 2025 University of Texas poll found 51% of Texas voters supported recreational use.\n\n### Realistic timeline\n\n1. **Jan 12, 2027:** The 90th Legislature starts.\n2. **Spring 2027:** Hearings and votes. Watch the Senate.\n3. **About May 31, 2027:** Regular session ends.\n4. **Sept 1, 2027:** The usual date new Texas laws take effect.\n5. **Nov 2027:** Earliest possible voter election, if they go the amendment route.\n6. **2028 or later:** Earliest likely date for legal stores.\n\n**Lesson from Colorado:** voters approved legal marijuana in November 2012, but the first legal stores didn't open until January 1, 2014."
   },
   {
    "id": "business",
@@ -207,6 +214,42 @@
   }
  ],
  "watch": [
+  {
+   "week": "2026-12-21",
+   "intro": "Nothing passed into law this week, and the federal hemp ban still stands. 22 days until the Texas Legislature starts on Jan 12, 2027.",
+   "items": [
+    {
+     "tag": "Courts",
+     "title": "Hemp shops ask the Lubbock judge to reconsider",
+     "body": "On Dec 17 the hemp businesses asked the federal judge to rethink his refusal to pause parts of the ban. The government opposes it. No ruling yet.",
+     "source": "https://www.marijuanamoment.net/hemp-businesses-ask-judge-to-reconsider-federal-thc-ban-ruling-releasing-emails-showing-agencies-giving-industry-a-bureaucratic-runaround/"
+    },
+    {
+     "tag": "Federal",
+     "title": "Farm Bill waits for Trump's signature",
+     "body": "Congress passed it Dec 18 and Trump says he will sign it soon. It has not been signed yet, and it does not undo the THC ban.",
+     "source": "https://thehill.com/homenews/administration/6291335-trump-celebrates-farm-bill-passage/"
+    },
+    {
+     "tag": "Federal",
+     "title": "DEA: no special hemp crackdown plan",
+     "body": "DEA says the ban creates no new inspection system and it will use its usual powers. It has not announced any enforcement guidance, and the FDA lists the law calls for are still not out.",
+     "source": "https://www.marijuanamoment.net/dea-says-federal-hemp-thc-ban-creates-no-separate-inspection-or-enforcement-framework-as-questions-linger-over-crackdown/"
+    },
+    {
+     "tag": "Medical",
+     "title": "HB 1542 would open TCUP to any condition",
+     "body": "Rep. Joe Moody's bill would let doctors decide who qualifies and allow medical flower. It has only been filed. No hearing until the session opens.",
+     "source": "https://www.marijuanamoment.net/texas-bill-would-expand-medical-marijuana-program-by-legalizing-smokable-flower-and-letting-patients-get-it-for-any-condition/"
+    },
+    {
+     "tag": "Texas",
+     "title": "Key date: Legislature starts Jan 12",
+     "body": "The 90th Legislature opens Jan 12, 2027, and the new governor and lieutenant governor take office in January. No 2027 bill can get a hearing before then.",
+     "source": "https://www.kera.org/2026/12/12/what-does-the-announcement-that-texas-wont-enforce-the-federal-hemp-ban-mean-for-thc-businesses/"
+    }
+   ]
+  },
   {
    "week": "2026-12-14",
    "intro": "The federal hemp ban started Dec 11 and nothing has stopped it yet. 29 days until the Texas Legislature starts on Jan 12, 2027.",
