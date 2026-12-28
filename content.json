@@ -4,7 +4,7 @@
     "subtitle": "The plain-English guide to Texas cannabis law",
     "author": "Chuck Savage",
     "edition": 9,
-    "lastChecked": "2026-12-27",
+    "lastChecked": "2026-12-28",
     "lastLawChange": "2026-12-23",
     "keyDate": {
       "date": "2027-01-12",
@@ -228,6 +228,36 @@
     }
   ],
   "watch": [
+    {
+      "week": "2026-12-28",
+      "intro": "A quiet holiday week: nothing new became law, and the federal hemp ban still stands. 15 days until the Texas Legislature starts on Jan 12, 2027.",
+      "items": [
+        {
+          "tag": "Courts",
+          "title": "Government must answer hemp shops by Dec 30",
+          "body": "Judge James Wesley Hendrix in Lubbock ordered the federal government to respond by Dec 30 to the hemp shops' request to reconsider. No hearing is set and no ruling yet. The ban stays in effect.",
+          "source": "https://beardbrospharms.com/judge-orders-government-to-answer-renewed-federal-hemp-ban-challenge/"
+        },
+        {
+          "tag": "Federal",
+          "title": "Rand Paul works on a bill to undo the hemp ban",
+          "body": "Sen. Rand Paul says he is talking with Democrats about a bill to reverse the hemp THC ban in the next Congress. No bill has been filed from these talks and there is no vote.",
+          "source": "https://www.marijuanamoment.net/feds-announce-medicare-cannabis-coverage-plan-newsletter-december-23-2026/"
+        },
+        {
+          "tag": "Federal",
+          "title": "DEA chief now decides on recreational rescheduling",
+          "body": "After a DEA judge recommended keeping non-medical marijuana in Schedule I, the final call is up to DEA head Terrance Cole. He has not decided. It would not change Texas law either way.",
+          "source": "https://www.marijuanamoment.net/cannabis-rescheduling-now-up-to-just-say-no-dea-chief-newsletter-december-22-2026/"
+        },
+        {
+          "tag": "Texas",
+          "title": "Key date: Legislature starts Jan 12",
+          "body": "The 90th Legislature opens Jan 12, 2027, and the new governor and lieutenant governor take office in January. No 2027 bill can get a hearing before then.",
+          "source": "https://www.kera.org/2026/12/12/what-does-the-announcement-that-texas-wont-enforce-the-federal-hemp-ban-mean-for-thc-businesses/"
+        }
+      ]
+    },
     {
       "week": "2026-12-21",
       "intro": "Nothing passed into law this week, and the federal hemp ban still stands. 22 days until the Texas Legislature starts on Jan 12, 2027.",
